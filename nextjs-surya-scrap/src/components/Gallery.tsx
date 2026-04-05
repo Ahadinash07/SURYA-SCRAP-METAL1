@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import gallery1 from "@/assets/gallery-1.jpg";
@@ -18,6 +18,15 @@ const Gallery = () => {
 
   const prev = () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
   const next = () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
+
+  // Auto-slide every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      next();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [current]);
 
   return (
     <section id="gallery" className="py-16 md:py-24 bg-background">
@@ -37,10 +46,24 @@ const Gallery = () => {
             />
           </div>
 
-          <button onClick={prev} className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-foreground/50 hover:bg-foreground/70 rounded-full flex items-center justify-center text-primary-foreground transition">
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }} 
+            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-foreground/50 hover:bg-foreground/70 rounded-full flex items-center justify-center text-primary-foreground transition z-10"
+            aria-label="Previous image"
+          >
             <ChevronLeft size={24} />
           </button>
-          <button onClick={next} className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-foreground/50 hover:bg-foreground/70 rounded-full flex items-center justify-center text-primary-foreground transition">
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }} 
+            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-foreground/50 hover:bg-foreground/70 rounded-full flex items-center justify-center text-primary-foreground transition z-10"
+            aria-label="Next image"
+          >
             <ChevronRight size={24} />
           </button>
 
@@ -50,6 +73,7 @@ const Gallery = () => {
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`w-3 h-3 rounded-full transition-colors ${i === current ? "bg-foreground" : "bg-foreground/30"}`}
+                aria-label={`Go to image ${i + 1}`}
               />
             ))}
           </div>

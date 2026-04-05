@@ -47,9 +47,11 @@ const ContactUs = () => {
               <input
                 type="text"
                 required
+                id="name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+                placeholder={t("contact.name")}
               />
             </div>
           </div>
@@ -61,9 +63,11 @@ const ContactUs = () => {
               <input
                 type="tel"
                 required
+                id="phone"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+                placeholder={t("contact.phone")}
               />
             </div>
           </div>
@@ -74,10 +78,12 @@ const ContactUs = () => {
               <MessageCircle size={18} className="text-muted-foreground mr-3 mt-1" />
               <textarea
                 required
+                id="message"
                 rows={4}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground resize-none"
+                placeholder={t("contact.message")}
               />
             </div>
           </div>

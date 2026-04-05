@@ -1,6 +1,7 @@
 "use client";
 
 import { MapPin, Phone } from "lucide-react";
+import Image from "next/image";
 import heroBg from "@/assets/hero-bg.jpg";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -9,7 +10,7 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="relative min-h-[80vh] md:min-h-screen flex items-center justify-center">
-      <img src={heroBg.src} alt="Scrap metal yard" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1080} />
+      <Image src={heroBg} alt="Scrap metal yard" className="absolute inset-0 w-full h-full object-cover" fill priority />
       <div className="absolute inset-0 bg-black/40" />
       <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-primary-foreground mb-4 tracking-tight">
